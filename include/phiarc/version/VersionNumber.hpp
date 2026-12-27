@@ -24,6 +24,8 @@ public:
         return std::format("{}.{}.{}", major_, minor_, patch_);
     }
     [[nodiscard]] constexpr std::string ToSemVer() const {
+        if (type_ == VersionType::Stable)
+            return ToCoreVer();
         return std::format("{}.{}.{}-{}.{}", major_, minor_, patch_, type_, type_number_);
     }
     [[nodiscard]] constexpr std::string ToNumVer() const {
