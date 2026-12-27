@@ -10,17 +10,17 @@
 #include <phiarc/version/VersionNumber.hpp>
 
 namespace {
-    constexpr std::expected<size_t, std::string_view>
-    ParseComponent(const std::string_view component) {
-        size_t value{};
-        const auto [end, error] = std::from_chars(
-            component.data(), component.data() + component.size(), value
-        );
-        if (error == std::errc{} && end == component.data() + component.size())
-            return value;
+constexpr std::expected<size_t, std::string_view>
+ParseComponent(const std::string_view component) {
+    size_t value{};
+    const auto [end, error] = std::from_chars(
+        component.data(), component.data() + component.size(), value
+    );
+    if (error == std::errc{} && end == component.data() + component.size())
+        return value;
 
-        return std::unexpected("Version components must be unsigned integers.");
-    }
+    return std::unexpected("Version components must be unsigned integers.");
+}
 }
 
 

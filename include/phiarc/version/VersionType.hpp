@@ -19,38 +19,38 @@ enum class VersionType
 
 namespace version_type
 {
-    inline VersionType GetVersionType(std::string_view version)
-    {
-        if (version == "alpha")
-            return VersionType::Alpha;
-        if (version == "beta")
-            return VersionType::Beta;
-        if (version == "rc")
-            return VersionType::Rc;
+inline VersionType GetVersionType(std::string_view version)
+{
+    if (version == "alpha")
+        return VersionType::Alpha;
+    if (version == "beta")
+        return VersionType::Beta;
+    if (version == "rc")
+        return VersionType::Rc;
 
-        return VersionType::Stable;
-    }
+    return VersionType::Stable;
+}
 
-    inline std::string_view ToString(const VersionType& type) {
-        if (type == VersionType::Alpha)
-            return "alpha";
-        if (type == VersionType::Beta)
-            return "beta";
-        if (type == VersionType::Rc)
-            return "rc";
+inline std::string_view ToString(const VersionType& type) {
+    if (type == VersionType::Alpha)
+        return "alpha";
+    if (type == VersionType::Beta)
+        return "beta";
+    if (type == VersionType::Rc)
+        return "rc";
 
-        return "stable";
-    }
+    return "stable";
+}
 
-    inline size_t ToNum(const VersionType& type) {
-        if (type == VersionType::Alpha)
-            return 0;
-        if (type == VersionType::Beta)
-            return 10000;
-        if (type == VersionType::Rc)
-            return 20000;
-        return 60000;
-    }
+inline size_t ToNum(const VersionType& type) {
+    if (type == VersionType::Alpha)
+        return 0;
+    if (type == VersionType::Beta)
+        return 10000;
+    if (type == VersionType::Rc)
+        return 20000;
+    return 60000;
+}
 }
 
 template<>
