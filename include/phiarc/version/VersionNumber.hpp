@@ -26,6 +26,9 @@ public:
     [[nodiscard]] constexpr std::string ToSemVer() const {
         return std::format("{}.{}.{}-{}.{}", major_, minor_, patch_, type_, type_number_);
     }
+    [[nodiscard]] constexpr std::string ToNumVer() const {
+        return std::format("{}.{}.{}.{:05}", major_, minor_, patch_, version_type::ToNum(type_) + type_number_);
+    }
 
     auto operator<=>(const VersionNumber&) const = default;
 

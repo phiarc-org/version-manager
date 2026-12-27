@@ -41,6 +41,16 @@ namespace version_type
 
         return "stable";
     }
+
+    inline size_t ToNum(const VersionType& type) {
+        if (type == VersionType::Alpha)
+            return 0;
+        if (type == VersionType::Beta)
+            return 10000;
+        if (type == VersionType::Rc)
+            return 20000;
+        return 30000;
+    }
 }
 
 template<>
