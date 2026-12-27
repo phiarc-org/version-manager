@@ -44,3 +44,13 @@ private:
     VersionType type_{};
     size_t type_number_{};
 };
+
+template<>
+struct std::formatter<VersionNumber, char> : std::formatter<std::string>
+{
+    template<typename FormatContext>
+    auto format(const VersionNumber& version, FormatContext& context) const
+    {
+        return std::formatter<std::string>::format(version.ToSemVer(), context);
+    }
+};
