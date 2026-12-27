@@ -59,7 +59,7 @@ VersionNumber::Parse(const std::string_view version) {
                 kFourthSeparator - kThirdSeparator - 1
             )
         );
-        core_end = kFourthSeparator;
+        core_end = kThirdSeparator;
     }
 
     size_t major;
