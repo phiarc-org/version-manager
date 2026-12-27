@@ -30,4 +30,25 @@ namespace version_type
 
         return VersionType::Stable;
     }
+
+    inline std::string_view ToString(const VersionType& type) {
+        if (type == VersionType::Alpha)
+            return "alpha";
+        if (type == VersionType::Beta)
+            return "beta";
+        if (type == VersionType::Rc)
+            return "rc";
+
+        return "stable";
+    }
 }
+
+template<>
+struct std::formatter<VersionType, char> : std::formatter<std::string_view>
+{
+    template<typename FormatContext>
+    auto format(const VersionType& type, FormatContext& context) const
+    {
+        return std::formatter<std::string_view>::format(version_type::ToString(type), context);
+    }
+};
