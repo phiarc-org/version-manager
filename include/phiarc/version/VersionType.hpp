@@ -17,7 +17,7 @@ enum class VersionType {
 };
 
 namespace version_type {
-inline VersionType GetVersionType(std::string_view version)
+inline std::expected<VersionType, std::string_view> GetVersionType(const std::string_view version)
 {
     if (version == "alpha")
         return VersionType::Alpha;
@@ -25,8 +25,9 @@ inline VersionType GetVersionType(std::string_view version)
         return VersionType::Beta;
     if (version == "rc")
         return VersionType::Rc;
-
-    return VersionType::Stable;
+    if (version.empty())
+        return VersionType::Stable;
+    return std::unexpected(version);
 }
 
 inline std::string_view ToString(const VersionType& type) {
