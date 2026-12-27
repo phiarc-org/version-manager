@@ -15,10 +15,12 @@ variables:
 stages:
   - build
   - test
+  - release
 
 include:
   - local: .gitlab/ci/build.yml
   - local: .gitlab/ci/test.yml
+  - local: .gitlab/ci/release.yml
 
 # Runner Definitions
 
