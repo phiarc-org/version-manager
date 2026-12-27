@@ -49,7 +49,7 @@ namespace version_type
             return 10000;
         if (type == VersionType::Rc)
             return 20000;
-        return 30000;
+        return 60000;
     }
 }
 
