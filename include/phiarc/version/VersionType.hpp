@@ -9,16 +9,14 @@
 
 #pragma once
 
-enum class VersionType
-{
+enum class VersionType {
     Alpha,
     Beta,
     Rc,
     Stable,
 };
 
-namespace version_type
-{
+namespace version_type {
 inline VersionType GetVersionType(std::string_view version)
 {
     if (version == "alpha")
@@ -54,8 +52,7 @@ inline size_t ToNum(const VersionType& type) {
 }
 
 template<>
-struct std::formatter<VersionType, char> : std::formatter<std::string_view>
-{
+struct std::formatter<VersionType, char> : std::formatter<std::string_view> {
     template<typename FormatContext>
     auto format(const VersionType& type, FormatContext& context) const
     {

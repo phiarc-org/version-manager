@@ -40,7 +40,6 @@ private:
         , type_(type)
         , type_number_(type_number) {}
 
-
     size_t major_{};
     size_t minor_{};
     size_t patch_{};
@@ -49,11 +48,9 @@ private:
 };
 
 template<>
-struct std::formatter<VersionNumber, char> : std::formatter<std::string>
-{
+struct std::formatter<VersionNumber, char> : std::formatter<std::string> {
     template<typename FormatContext>
-    auto format(const VersionNumber& version, FormatContext& context) const
-    {
+    auto format(const VersionNumber& version, FormatContext& context) const {
         return std::formatter<std::string>::format(version.ToSemVer(), context);
     }
 };
