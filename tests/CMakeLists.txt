@@ -23,3 +23,11 @@ target_link_libraries(PhiARC_VersionManager_Tests
 include(GoogleTest)
 
 gtest_discover_tests(PhiARC_VersionManager_Tests)
+
+add_test(
+        NAME PhiARC_VersionManager_CMake_GetNumericVersionTest
+        COMMAND
+        ${CMAKE_COMMAND}
+        -DMODULE_DIR=${PROJECT_SOURCE_DIR}/cmake/phiarc
+        -P ${CMAKE_CURRENT_SOURCE_DIR}/GetNumericVersionTest.cmake
+)
