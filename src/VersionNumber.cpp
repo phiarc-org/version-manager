@@ -54,7 +54,7 @@ VersionNumber::Parse(const std::string_view version) {
             return std::unexpected("Pre-release version must contain pre-release version number.");
 
         if (const auto kResult =
-            ParseComponent(version.substr(0, kFirstSeparator))
+            ParseComponent(version.substr(kFourthSeparator + 1))
         )
             type_number = kResult.value();
         else return std::unexpected(kResult.error());
