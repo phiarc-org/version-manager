@@ -25,7 +25,7 @@ inline std::expected<VersionType, std::string_view> GetVersionType(const std::st
         return VersionType::Beta;
     if (version == "rc")
         return VersionType::Rc;
-    if (version.empty())
+    if (version.empty() || version == "stable")
         return VersionType::Stable;
     return std::unexpected(version);
 }
