@@ -59,7 +59,12 @@ VersionNumber::Parse(const std::string_view version) {
             type_number = kResult.value();
         else return std::unexpected(kResult.error());
 
-        type = version_type::GetVersionType(version.substr(kThirdSeparator + 1, kFourthSeparator));
+        type = version_type::GetVersionType(
+            version.substr(
+                kThirdSeparator + 1,
+                kFourthSeparator - kThirdSeparator - 1
+            )
+        );
         core_end = kFourthSeparator;
     }
 
