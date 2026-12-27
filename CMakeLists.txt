@@ -7,20 +7,7 @@ project(PhiARC_VersionManager
         LANGUAGES CXX
 )
 
-add_library(PhiARC_VersionManager INTERFACE)
-
-add_library(PhiARC::Version ALIAS PhiARC_VersionManager)
-
-target_compile_features(PhiARC_VersionManager
-        INTERFACE
-        cxx_std_23
-)
-
-target_include_directories(PhiARC_VersionManager
-        INTERFACE
-        $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
-        $<INSTALL_INTERFACE:include>
-)
+add_subdirectory(src)
 
 list(APPEND CMAKE_MODULE_PATH
         "${CMAKE_CURRENT_SOURCE_DIR}/cmake/phiarc"
