@@ -9,6 +9,8 @@
 
 #include <phiarc/version/VersionNumber.hpp>
 
+#include <charconv>
+
 namespace {
 constexpr std::expected<size_t, std::string_view>
 ParseComponent(const std::string_view component) {

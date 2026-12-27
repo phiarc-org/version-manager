@@ -11,9 +11,10 @@
 
 #include <expected>
 #include <format>
-#include <phiarc/version/VersionType.hpp>
 #include <string>
 #include <string_view>
+
+#include <phiarc/version/VersionType.hpp>
 
 class VersionNumber {
 public:
