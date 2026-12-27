@@ -7,8 +7,13 @@ project(PhiARC_VersionManager
         LANGUAGES CXX
 )
 
-add_subdirectory(src)
-
 list(APPEND CMAKE_MODULE_PATH
         "${CMAKE_CURRENT_SOURCE_DIR}/cmake/phiarc"
 )
+
+add_subdirectory(src)
+
+include(CTest)
+if (BUILD_TESTING)
+    add_subdirectory(tests)
+endif ()
