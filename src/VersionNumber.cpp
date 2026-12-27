@@ -37,18 +37,14 @@ VersionNumber::Parse(const std::string_view version) {
     if (kSecondSeparator == std::string_view::npos)
         return std::unexpected("Version must contain three numeric components.");
 
-    VersionType type;
-    size_t type_number;
-    size_t core_end;
+    auto type = VersionType::Stable;
+    size_t type_number = 0;
+    size_t core_end = version.size();
 
     if (
         const size_t kThirdSeparator = version.find('-', kSecondSeparator + 1);
-        kThirdSeparator == std::string_view::npos
+        kThirdSeparator != std::string_view::npos
     ) {
-        type = VersionType::Stable;
-        type_number = 0;
-        core_end = version.size();
-    } else {
         const size_t kFourthSeparator = version.find('.', kThirdSeparator + 1);
         if (kFourthSeparator == std::string_view::npos)
             return std::unexpected("Pre-release version must contain pre-release version number.");
