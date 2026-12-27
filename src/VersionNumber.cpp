@@ -7,8 +7,6 @@
 // Version number.
 
 
-#pragma once
-
 #include <phiarc/version/VersionNumber.hpp>
 
 namespace {
