@@ -24,7 +24,7 @@ ParseComponent(const std::string_view component) {
 }
 
 
-constexpr std::expected<VersionNumber, std::string_view>
+std::expected<VersionNumber, std::string_view>
 VersionNumber::Parse(const std::string_view version) {
 
     const size_t kFirstSeparator = version.find('.');

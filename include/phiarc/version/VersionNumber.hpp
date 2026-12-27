@@ -17,7 +17,7 @@
 
 class VersionNumber {
 public:
-    [[nodiscard]] constexpr static std::expected<VersionNumber, std::string_view>
+    [[nodiscard]] static std::expected<VersionNumber, std::string_view>
     Parse(std::string_view version);
 
     [[nodiscard]] constexpr std::string ToCoreVer() const {
