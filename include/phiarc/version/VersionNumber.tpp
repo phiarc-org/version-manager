@@ -3,15 +3,17 @@
 // SPDX-License-Identifier: Apache-2.0
 // https://gitlab.com/phiarc/version-manager
 // =============================================================
-// Path /src/VersionNumber.cpp
-// Version number.
+// Path /include/phiarc/version/VersionNumber.tpp
+// Implementation for version number.
 
 
-#include <phiarc/version/VersionNumber.hpp>
+#pragma once
 
-#include <charconv>
+#include <expected>
+#include <format>
+#include <string>
+#include <string_view>
 
-namespace {
 constexpr std::expected<size_t, std::string_view>
 ParseComponent(const std::string_view component) {
     size_t value{};
@@ -23,10 +25,8 @@ ParseComponent(const std::string_view component) {
 
     return std::unexpected("Version components must be unsigned integers.");
 }
-}
 
-
-std::expected<VersionNumber, std::string_view>
+constexpr std::expected<VersionNumber, std::string_view>
 VersionNumber::Parse(const std::string_view version) {
 
     const size_t kFirstSeparator = version.find('.');
@@ -90,3 +90,25 @@ VersionNumber::Parse(const std::string_view version) {
 
     return VersionNumber(major, minor, patch, type, type_number);
 }
+
+constexpr std::string VersionNumber::ToCoreVer() const {
+    return std::format("{}.{}.{}", major_, minor_, patch_);
+}
+
+constexpr std::string VersionNumber::ToSemVer() const {
+    if (type_ == VersionType::Stable)
+        return ToCoreVer();
+    return std::format("{}.{}.{}-{}.{}", major_, minor_, patch_, type_, type_number_);
+}
+
+constexpr std::string VersionNumber::ToNumVer() const {
+    return std::format("{}.{}.{}.{:05}", major_, minor_, patch_, version_type::ToNum(type_) + type_number_);
+}
+
+template<>
+struct std::formatter<VersionNumber, char> : std::formatter<std::string> {
+    template<typename FormatContext>
+    auto format(const VersionNumber& version, FormatContext& context) const {
+        return std::formatter<std::string>::format(version.ToSemVer(), context);
+    }
+};
