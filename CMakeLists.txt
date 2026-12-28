@@ -14,6 +14,6 @@ list(APPEND CMAKE_MODULE_PATH
 add_subdirectory(src)
 
 include(CTest)
-if (BUILD_TESTING)
+if (PROJECT_IS_TOP_LEVEL AND BUILD_TESTING)
     add_subdirectory(tests)
 endif ()
