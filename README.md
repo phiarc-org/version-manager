@@ -68,7 +68,7 @@ message(STATUS "Numeric version: ${NUMERIC_VERSION}")
 
 ## Version Format
 
-The version format is:
+The version format is (v-prefix is accepted):
 
 ```text
 MAJOR.MINOR.PATCH
@@ -76,8 +76,6 @@ MAJOR.MINOR.PATCH-alpha.N
 MAJOR.MINOR.PATCH-beta.N
 MAJOR.MINOR.PATCH-rc.N
 ```
-
-Release tags use the v prefix.
 
 Numeric version mapping:
 
