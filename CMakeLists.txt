@@ -1,8 +1,15 @@
 
 cmake_minimum_required(VERSION 3.21)
 
+if (NOT SEM_VERSION)
+    set(SEM_VERSION "v0.1.0")
+endif ()
+
+include(cmake/phiarc/NumericVersion.cmake)
+get_numeric_version("${SEM_VERSION}" NUMERIC_VERSION)
+
 project(PhiARC_VersionManager
-        VERSION 0.1.0
+        VERSION ${NUMERIC_VERSION}
         DESCRIPTION "Version Manager"
         LANGUAGES CXX
 )
