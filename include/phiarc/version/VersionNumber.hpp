@@ -18,20 +18,11 @@
 
 class VersionNumber {
 public:
-    [[nodiscard]] static std::expected<VersionNumber, std::string_view>
-    Parse(std::string_view version);
+    [[nodiscard]] constexpr static std::expected<VersionNumber, std::string_view> Parse(std::string_view version);
 
-    [[nodiscard]] constexpr std::string ToCoreVer() const {
-        return std::format("{}.{}.{}", major_, minor_, patch_);
-    }
-    [[nodiscard]] constexpr std::string ToSemVer() const {
-        if (type_ == VersionType::Stable)
-            return ToCoreVer();
-        return std::format("{}.{}.{}-{}.{}", major_, minor_, patch_, type_, type_number_);
-    }
-    [[nodiscard]] constexpr std::string ToNumVer() const {
-        return std::format("{}.{}.{}.{:05}", major_, minor_, patch_, version_type::ToNum(type_) + type_number_);
-    }
+    [[nodiscard]] constexpr std::string ToCoreVer() const;
+    [[nodiscard]] constexpr std::string ToSemVer() const;
+    [[nodiscard]] constexpr std::string ToNumVer() const;
 
     auto operator<=>(const VersionNumber&) const = default;
 
@@ -50,10 +41,4 @@ private:
     size_t type_number_{};
 };
 
-template<>
-struct std::formatter<VersionNumber, char> : std::formatter<std::string> {
-    template<typename FormatContext>
-    auto format(const VersionNumber& version, FormatContext& context) const {
-        return std::formatter<std::string>::format(version.ToSemVer(), context);
-    }
-};
+#include <phiarc/version/VersionNumber.tpp>
