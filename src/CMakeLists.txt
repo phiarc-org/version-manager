@@ -10,7 +10,7 @@ target_compile_features(PhiARC_VersionManager
 
 target_include_directories(PhiARC_VersionManager
         PUBLIC
-        $<BUILD_INTERFACE:${CMAKE_SOURCE_DIR}/include>
+        $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
         $<INSTALL_INTERFACE:include>
 )
 
