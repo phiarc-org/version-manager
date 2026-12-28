@@ -87,7 +87,6 @@ TEST(VersionNumber, ParseRejectsInvalidInput)
         "1..3-alpha.1",
         "1.2.3.4-alpha.1",
         "1.2.3-alpha.1.extra",
-        "v1.2.3-alpha.1",
         " 1.2.3-alpha.1",
         "1.2.3-alpha.1 "
     };
@@ -119,7 +118,6 @@ TEST(VersionNumber, ToNumVerStable)
 
     ASSERT_TRUE(result.has_value());
 
-    // Assumes a parsed stable version has type_number == 0.
     EXPECT_EQ(result->ToNumVer(), "1.2.3.60000");
 }
 
@@ -179,6 +177,15 @@ TEST(VersionNumber, Formatter)
 
     EXPECT_EQ(std::format("{}", *prerelease), "1.2.3-beta.4");
     EXPECT_EQ(std::format("{}", *stable), "1.2.3");
+}
+
+TEST(VersionNumber, PrefixV)
+{
+    const auto result = VersionNumber::Parse("v1.2.3-beta.4");
+
+    ASSERT_TRUE(result.has_value());
+
+    EXPECT_EQ(std::format("{}", *result), "1.2.3-beta.4");
 }
 
 } // namespace

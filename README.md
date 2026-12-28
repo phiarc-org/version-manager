@@ -18,6 +18,7 @@ FetchContent_Declare(PhiARC_VersionManager
 
 FetchContent_MakeAvailable(PhiARC_VersionManager)
 target_link_libraries(ExampleProject PRIVATE PhiARC::Version)
+list(APPEND CMAKE_MODULE_PATH "${phiarc_versionmanager_SOURCE_DIR}/cmake/phiarc")
 ```
 
 ## C++ Usage
@@ -67,7 +68,7 @@ message(STATUS "Numeric version: ${NUMERIC_VERSION}")
 
 ## Version Format
 
-The version format is:
+The version format is (v-prefix is accepted):
 
 ```text
 MAJOR.MINOR.PATCH
@@ -75,8 +76,6 @@ MAJOR.MINOR.PATCH-alpha.N
 MAJOR.MINOR.PATCH-beta.N
 MAJOR.MINOR.PATCH-rc.N
 ```
-
-Release tags use the v prefix.
 
 Numeric version mapping:
 

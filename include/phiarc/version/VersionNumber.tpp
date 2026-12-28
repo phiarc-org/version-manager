@@ -28,7 +28,11 @@ ParseComponent(const std::string_view component) {
 }
 
 constexpr std::expected<VersionNumber, std::string_view>
-VersionNumber::Parse(const std::string_view version) {
+VersionNumber::Parse(std::string_view version) {
+
+    if (version.empty()) return std::unexpected("Version must not be empty.");
+
+    if (version.front() == 'v') version.remove_prefix(1);
 
     const size_t kFirstSeparator = version.find('.');
     if (kFirstSeparator == std::string_view::npos)
