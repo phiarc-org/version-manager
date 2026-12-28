@@ -13,6 +13,7 @@
 #include <format>
 #include <string>
 #include <string_view>
+#include <charconv>
 
 constexpr std::expected<size_t, std::string_view>
 ParseComponent(const std::string_view component) {
