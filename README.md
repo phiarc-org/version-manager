@@ -18,7 +18,7 @@ FetchContent_Declare(PhiARC_VersionManager
 
 FetchContent_MakeAvailable(PhiARC_VersionManager)
 target_link_libraries(ExampleProject PRIVATE PhiARC::Version)
-list(APPEND CMAKE_MODULE_PATH "${phiarc_versionmanager_SOURCE_DIR}/cmake/phiarc")
+list(APPEND CMAKE_MODULE_PATH "${phiarc_versionmanager_SOURCE_DIR}/cmake/modules")
 ```
 
 ## C++ Usage
