@@ -1,9 +1,43 @@
 BasedOnStyle: Google
 Language: Cpp
-Standard: c++23
 
+# Indentation
 IndentWidth: 4
 TabWidth: 4
 UseTab: Never
+NamespaceIndentation: None
 
+# Line Ending
 LineEnding: LF
+
+# Braces
+BreakBeforeBraces: Attach
+
+# Namespace Comments
+FixNamespaceComments: true
+ShortNamespaceLines: 0
+
+# Empty Line
+MaxEmptyLinesToKeep: 2
+
+# Main
+MainIncludeChar: AngleBracket
+
+# Include Sorting
+SortIncludes: CaseSensitive
+IncludeBlocks: Regroup
+
+IncludeIsMainRegex: '([-_](test|unittest))?$'
+
+IncludeCategories:
+  - Regex: '^<phiarc/version/'
+    Priority: 3
+
+  - Regex: '^<self/'
+    Priority: 3
+
+  - Regex: '^<[^>]+>$'
+    Priority: 2
+
+  - Regex: '.*'
+    Priority: 2

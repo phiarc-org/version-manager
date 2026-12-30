@@ -28,6 +28,6 @@ add_test(
         NAME PhiARC_VersionManager_CMake_GetNumericVersionTest
         COMMAND
         ${CMAKE_COMMAND}
-        -DMODULE_DIR=${PROJECT_SOURCE_DIR}/cmake/phiarc
+        -DMODULE_DIR=${PROJECT_SOURCE_DIR}/cmake/modules
         -P ${CMAKE_CURRENT_SOURCE_DIR}/GetNumericVersionTest.cmake
 )

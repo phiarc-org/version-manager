@@ -5,7 +5,7 @@ if (NOT SEM_VERSION)
     set(SEM_VERSION "v0.1.0")
 endif ()
 
-include(cmake/phiarc/NumericVersion.cmake)
+include(cmake/modules/NumericVersion.cmake)
 get_numeric_version("${SEM_VERSION}" NUMERIC_VERSION)
 
 project(PhiARC_VersionManager
@@ -15,7 +15,7 @@ project(PhiARC_VersionManager
 )
 
 list(APPEND CMAKE_MODULE_PATH
-        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/phiarc"
+        "${CMAKE_CURRENT_SOURCE_DIR}/cmake/modules"
 )
 
 add_subdirectory(src)

@@ -17,8 +17,10 @@
 #include <phiarc/version/VersionType.hpp>
 
 class VersionNumber {
-public:
-    [[nodiscard]] constexpr static std::expected<VersionNumber, std::string_view> Parse(std::string_view version);
+   public:
+    [[nodiscard]] constexpr static std::expected<VersionNumber,
+                                                 std::string_view>
+    Parse(std::string_view version);
 
     [[nodiscard]] constexpr std::string ToCoreVer() const;
     [[nodiscard]] constexpr std::string ToSemVer() const;
@@ -26,13 +28,15 @@ public:
 
     auto operator<=>(const VersionNumber&) const = default;
 
-private:
-    constexpr VersionNumber(const size_t major, const size_t minor, const size_t patch, const VersionType type, const size_t type_number)
-        : major_(major)
-        , minor_(minor)
-        , patch_(patch)
-        , type_(type)
-        , type_number_(type_number) {}
+   private:
+    constexpr VersionNumber(const size_t major, const size_t minor,
+                            const size_t patch, const VersionType type,
+                            const size_t type_number)
+        : major_(major),
+          minor_(minor),
+          patch_(patch),
+          type_(type),
+          type_number_(type_number) {}
 
     size_t major_{};
     size_t minor_{};
